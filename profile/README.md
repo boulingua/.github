@@ -26,9 +26,15 @@ international learners of German.
 ## Open practice editions
 
 The additional language collections each offer 20 courses, 240 lessons and
-240 self-check assessments. Instructions are in German. The Latin edition
-focuses on reading and translation. The materials await language review
-and classroom trials.
+240 self-check assessments. Explanations on the course websites open in
+English. Use the slider to switch to German, French or the course language.
+The Latin edition focuses on reading and translation.
+
+DaF, EFL and FLE have been editorially reviewed. The 15 additional editions
+adapt situations and exercises from those courses using machine translation
+and locally hosted language models. Their language review and classroom
+trials are still pending. The [course notes](https://boulingua.github.io/website/about/)
+describe the approach used by CTTIR, including the [KISSKI service at GWDG](https://kisski.gwdg.de/leistungen/2-02-llm-service/).
 
 | A–I | J–P | P–U |
 |---|---|---|
