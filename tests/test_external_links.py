@@ -8,7 +8,7 @@ from unittest.mock import patch, Mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_external_links import evaluate, snapshot_patterns, confirm, REVIEW_DAYS
+from check_external_links import evaluate, snapshot_patterns, confirm, retry, REVIEW_DAYS
 
 
 class ExternalReferences(unittest.TestCase):
@@ -77,3 +77,22 @@ class ExternalReferences(unittest.TestCase):
             evaluate(dict(report, errors=2), 2, self.reviews, self.today)
         self.assertEqual(evaluate(report, 2, {}, self.today), 1)
         self.assertEqual(evaluate(report, 2, self.reviews, self.today, lambda url: 200), 0)
+
+    def test_lychee_transport_prefix_and_duplicate_results(self):
+        for text in ('HTTP/2 protocol error', 'Network error: HTTP/2 protocol error. Server may not support HTTP/2 properly'):
+            statuses = [{'text': 'Error (cached)'}, {'text': text}]
+            probe = Mock(return_value=200)
+            self.assertTrue(confirm(self.url, statuses, self.reviews, self.today, probe))
+            probe.assert_called_once_with(self.url)
+            self.assertFalse(confirm(self.url, statuses, self.reviews, self.today, lambda url: 404))
+
+    @patch('check_external_links.subprocess.run')
+    def test_retry_distinguishes_timeouts_empty_pages_and_connection_failures(self, run):
+        for code, reply, expected in [(0, '200 25', 200), (0, '200 0', None), (0, '403 0', 403),
+                                      (28, '000 0', 'timeout'), (28, '200 1', None),
+                                      (60, '000 0', None), (6, '000 0', None), (7, '000 0', None)]:
+            run.return_value = Mock(returncode=code, stdout=reply)
+            self.assertEqual(retry(self.url), expected)
+            self.assertIn('--http1.1', run.call_args.args[0])
+            self.assertIn('--ipv4', run.call_args.args[0])
+            self.assertNotIn('--insecure', run.call_args.args[0])

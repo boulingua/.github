@@ -6,7 +6,10 @@
     "tests/fixtures/lessons": "61183aeb29bf28bca7777adabee38f827197d6e5"
   },
   "daf": {
-    "docs/assessment-archive/2026-10-31/points-metadata/originals": "93a752db4db9bcf2e804064b1c7fa7e69953be04"
+    "docs/assessment-archive/2026-10-31/points-metadata/originals": "93a752db4db9bcf2e804064b1c7fa7e69953be04",
+    "docs/eqs-archive/2026-10-31": "4a13f6b3fa1c252672a7f902192b22678a03a1d3",
+    "docs/eqs-archive/2026-11-02/review-ledger-refresh/before-material-publication": "f9119f300ceb38fc9dafe509df3a2e438bdebb94",
+    "docs/eqs-archive/2026-11-02/review-ledger-refresh/before-metadata-formatting": "f1393083d435b6d0ea94fbc2cc8fe45a15a57d7d"
   },
   "fle": {
     "docs/assessment-reconciliation/2026-10-31/originals": "1f122ca61e38e505154b14ac4131d15de1207ea6",

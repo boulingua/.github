@@ -8,8 +8,6 @@ import re
 import subprocess
 import sys
 import tempfile
-from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
 
 
 HERE = Path(__file__).resolve().parent
@@ -34,21 +32,23 @@ def snapshot_patterns(repo, target, records):
 
 
 def retry(url):
-    """Confirm a restricted URL independently with HTTP/1.1 and validated TLS."""
-    try:
-        with urlopen(url, timeout=16) as response:
-            if response.url.startswith('https://') and response.read(1):
-                return response.status
-    except HTTPError as exc:
-        return exc.code
-    except TimeoutError:
+    """Use a separate HTTP/1.1 client. Retain the actual IPv4 transport result."""
+    probe = subprocess.run([
+        'curl', '--disable', '--ipv4', '--http1.1', '--proto', '=https',
+        '--proto-redir', '=https', '--max-redirs', '5', '--location',
+        '--connect-timeout', '12', '--max-time', '25', '--silent', '--show-error',
+        '--output', os.devnull, '--write-out', '%{response_code} %{size_download}',
+        '--', url,
+    ], text=True, capture_output=True, check=False)
+    print(f'HTTP/1.1 retry {url} — curl {probe.returncode}, response/bytes {probe.stdout}')
+    if probe.returncode == 28 and probe.stdout.startswith('000 '):
         return 'timeout'
-    except URLError as exc:
-        if isinstance(exc.reason, TimeoutError):
-            return 'timeout'
-    except OSError:
-        pass
-    return None
+    if probe.returncode:
+        return None
+    status, size = map(int, probe.stdout.split())
+    if status == 200 and not size:
+        return None
+    return status
 
 
 def confirm(url, failures, reviews, today, probe=retry):
@@ -58,7 +58,8 @@ def confirm(url, failures, reviews, today, probe=retry):
         return None
     age = (today - date.fromisoformat(proof['checked'])).days
     codes = {item.get('code') for item in failures if item.get('code')}
-    messages = [item.get('text', '') for item in failures if not item.get('code')]
+    messages = [item.get('text', '').removeprefix('Network error: ')
+                for item in failures if not item.get('code')]
     if not codes.issubset({403}) or any(
             not text.startswith(('HTTP/2 protocol error', 'Timeout', 'Error (cached)'))
             for text in messages):
