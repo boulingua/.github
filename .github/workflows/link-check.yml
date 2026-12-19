@@ -21,17 +21,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install PyYAML==6.0.3
       - id: inventory
-        run: |
-          python - <<'PYCODE'
-          import json, os, re, yaml
-          with open('suite.yml') as stream:
-              records = yaml.safe_load(stream)['repositories']
-          names = [name for name, item in records.items() if item['visibility'] == 'public']
-          if not names or any(not re.fullmatch(r'[a-z0-9_.-]+', name) for name in names):
-              raise SystemExit('Invalid public repository inventory')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-              stream.write('repositories='+json.dumps(names)+'\n')
-          PYCODE
+        run: python scripts/suite_inventory.py >> "$GITHUB_OUTPUT"
   lychee:
     needs: inventory
     runs-on: ubuntu-latest
@@ -41,11 +31,31 @@ jobs:
       matrix:
         repository: ${{ fromJSON(needs.inventory.outputs.repositories) }}
     steps:
+      # Keep each project's local lychee.toml out of the working directory.
+      # These may describe offline builds or older local tooling.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: boulingua/${{ matrix.repository }}
+          path: target
+          persist-credentials: false
+      # EFL keeps immutable pre-migration sources with their original URLs.
+      # If the archive changes, check it again until its new contents are reviewed.
+      - name: Separate verified EFL snapshots from current sources
+        if: matrix.repository == 'efl'
+        run: |
+          if archive=$(git -C target rev-parse --verify -q HEAD:docs/eqs-archive) &&
+             [ "$archive" = "b9fbe51ffbbbc5c6719ecfc1b45875e6abc5694f" ]; then
+            echo "exclude_path = ['^target/docs/eqs-archive/']" >> scripts/external-links.toml
+          else
+            echo "::notice::EFL archive changed. Checking archived links as well."
+          fi
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: "--no-progress --max-concurrency 4 --exclude-loopback --scheme http --scheme https -- '**/*.md' '**/*.html'"
+          lycheeVersion: v0.24.2
+          args: "--config scripts/external-links.toml --scheme http --scheme https -- 'target/**/*.md' 'target/**/*.html'"
         # No continue-on-error. The job is advisory because of WHEN it runs and
         # what it reports, not because its failures are hidden.

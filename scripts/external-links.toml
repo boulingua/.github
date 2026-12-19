@@ -1,0 +1,15 @@
+no_progress = true
+max_concurrency = 4
+exclude_all_private = true
+# The per-site HTML gate resolves local references after Hugo renders them.
+# Resolve relative template and source links onto a reserved host and omit it.
+base_url = "https://relative.invalid/"
+exclude = [
+  '^https?://relative\.invalid/',
+  # The quoted bare protocols in German privacy notices end in a right
+  # double quote, which is interpreted as the single-label host xn--hvg.
+  '^https?://xn--hvg/$',
+  # Never request counting pixels or trigger analytics during link checks.
+  '^https?://([a-z0-9-]+\.)*met\.vgwort\.de/',
+  '^https?://analytics\.hellebo\.de/',
+]

@@ -15,14 +15,8 @@ jobs:
       - run: pip install PyYAML==6.0.3 jsonschema==4.26.0
       - name: Validate workflow and release contracts
         run: python -m unittest discover -s tests -v
-      # Clones every live repo shallowly. The audit reads workflow files only.
-      - name: Fetch the org
-        run: |
-          mkdir -p org && cd org
-          for r in $(gh repo list boulingua --limit 100 --json name,isArchived \
-                     -q '.[] | select(.isArchived|not) | .name'); do
-            git clone --depth 1 -q "https://github.com/boulingua/$r.git" "$r"
-          done
+      - name: Check the public inventory and fetch active repositories
+        run: python scripts/suite_inventory.py --checkout org
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Audit
         run: python scripts/org_audit.py org

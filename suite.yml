@@ -13,6 +13,10 @@ repositories:
     kind: archived-tool
     visibility: public
     archived: true
+  "boulinguaLab":
+    kind: offline-study
+    visibility: public
+    archived: false
   "cfl":
     kind: course
     visibility: public
@@ -39,6 +43,10 @@ repositories:
     archived: false
   "gfl":
     kind: course
+    visibility: public
+    archived: false
+  "illustrations":
+    kind: illustration-library
     visibility: public
     archived: false
   "ils":
