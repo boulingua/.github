@@ -6,15 +6,20 @@ Open language teaching and reading practice, created by **S. Le Boulanger**.
 The suite serves teachers and learners, particularly in German schools, and
 international learners of German.
 
+[**Find a lesson or practice test**](https://boulingua.github.io/website/#course-finder)
+in 18 languages. Choose a language, a level or school year, then a lesson.
+The finder links to 4,320 lessons and their matching practice tests.
+You can change the explanation language without losing your selection.
+
 [Explore the website](https://boulingua.github.io/website/) ·
 [Suite architecture](https://github.com/boulingua/.github/blob/main/docs/suite-architecture.md) ·
 [October 2026 review and release limits](https://github.com/boulingua/.github/blob/main/docs/refinement-2026-10-30.md)
 
 | Part of the suite | What it provides |
 |---|---|
-| [EFL](https://github.com/boulingua/efl) | 20 English courses with 240 units |
-| [FLE](https://github.com/boulingua/fle) | 20 French courses with 240 units |
-| [DaF](https://github.com/boulingua/daf) | 20 German courses with 240 units |
+| [EFL](https://github.com/boulingua/efl) | [Study English](https://boulingua.github.io/efl/) · 20 courses with 240 units |
+| [FLE](https://github.com/boulingua/fle) | [Study French](https://boulingua.github.io/fle/) · 20 courses with 240 units |
+| [DaF](https://github.com/boulingua/daf) | [Study German](https://boulingua.github.io/daf/) · 20 courses with 240 units |
 | [Boulingua Lab](https://github.com/boulingua/boulinguaLab) | Offline study with 60 bundled courses and 15 optional language editions |
 | [Ressources](https://github.com/boulingua/ressources) | A curated catalogue with German, English and French discovery views |
 | [Scriptbridge](https://github.com/boulingua/scriptbridge) | Optional, reversible alphabet practice in a browser extension |
