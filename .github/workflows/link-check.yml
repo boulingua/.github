@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         repository: ${{ fromJSON(needs.inventory.outputs.repositories) }}
     steps:
@@ -42,20 +42,19 @@ jobs:
           repository: boulingua/${{ matrix.repository }}
           path: target
           persist-credentials: false
-      # EFL keeps immutable pre-migration sources with their original URLs.
-      # If the archive changes, check it again until its new contents are reviewed.
-      - name: Separate verified EFL snapshots from current sources
-        if: matrix.repository == 'efl'
+      - name: Install verified Lychee 0.24.2
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if archive=$(git -C target rev-parse --verify -q HEAD:docs/eqs-archive) &&
-             [ "$archive" = "b9fbe51ffbbbc5c6719ecfc1b45875e6abc5694f" ]; then
-            echo "exclude_path = ['^target/docs/eqs-archive/']" >> scripts/external-links.toml
-          else
-            echo "::notice::EFL archive changed. Checking archived links as well."
-          fi
-      - uses: lycheeverse/lychee-action@v2
-        with:
-          lycheeVersion: v0.24.2
-          args: "--config scripts/external-links.toml --scheme http --scheme https -- 'target/**/*.md' 'target/**/*.html'"
-        # No continue-on-error. The job is advisory because of WHEN it runs and
-        # what it reports, not because its failures are hidden.
+          file=lychee-x86_64-unknown-linux-musl
+          gh release download lychee-v0.24.2 --repo lycheeverse/lychee --pattern "$file.tar.gz"
+          echo "73657a111819a30c47c08352896796f23d64e4eb2b3ed39b6d32149241566fc5  $file.tar.gz" | sha256sum --check
+          mkdir bin
+          tar -xzf "$file.tar.gz" --strip-components=1 -C bin "$file/lychee"
+          echo "$PWD/bin" >> "$GITHUB_PATH"
+      # Record a warning for each independently verified page. A new denial,
+      # expired review, dead link, certificate error or incomplete report fails.
+      - name: Check external links and report restricted sources
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+        run: python3 scripts/check_external_links.py "$REPOSITORY"

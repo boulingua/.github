@@ -1,0 +1,267 @@
+{
+  "https://agirpourlatransition.ademe.fr/": {
+    "title": "Transition écologique ADEME",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://apprendre.tv5monde.com/": {
+    "title": "Apprendre le français FLE gratuitement, cours de français avec TV5MONDE",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://apprendre.tv5monde.com/fr": {
+    "title": "Apprendre le français FLE gratuitement, cours de français avec TV5MONDE",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://eduscol.education.fr/": {
+    "title": "Accueil éduscol",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://eduscol.education.fr/623/sequence-d-observation-en-milieu-professionnel-pour-les-eleves-de-3e": {
+    "title": "Séquence d’observation en milieu professionnel",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://eduscol.education.gouv.fr/": {
+    "title": "Accueil éduscol",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://learnenglish.britishcouncil.org/": {
+    "title": "Learn English Online | British Council",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2-grammar/past-habits-used-to-would-past-simple": {
+    "title": "Past habits: 'used to', 'would' and the past simple | LearnEnglish",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second": {
+    "title": "Conditionals: zero, first and second | LearnEnglish",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements": {
+    "title": "Reported speech: statements | LearnEnglish",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adjectives": {
+    "title": "Comparative and superlative adjectives | LearnEnglish",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/family": {
+    "title": "Family | LearnEnglish Kids",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/food-1": {
+    "title": "Food 1 | LearnEnglish Kids",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/pets": {
+    "title": "Pets | LearnEnglish Kids",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/school-subjects": {
+    "title": "School subjects | LearnEnglish Kids",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglishkids.britishcouncil.org/listen-watch/songs/animal-house": {
+    "title": "Animal house | LearnEnglish Kids",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learnenglishkids.britishcouncil.org/listen-watch/songs/hello-hello-hello": {
+    "title": "Hello, hello, hello | LearnEnglish Kids",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://learninglab.si.edu/": {
+    "title": "Smithsonian Learning Lab",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://mon.gov.ua/osvita-2/zagalna-serednya-osvita/ukrainskiy-pravopis": {
+    "title": "Український правопис",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.ademe.fr/presse/communique-national/repartition-de-lempreinte-carbone-des-francais/": {
+    "title": "Répartition de l’empreinte carbone des Français",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.agencebio.org/": {
+    "title": "Agence Bio",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.coe.int/en/web/common-european-framework-reference-languages": {
+    "title": "Common European Framework of Reference for Languages",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions": {
+    "title": "CEFR Companion Volume and its language versions",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.coe.int/fr/web/common-european-framework-reference-languages": {
+    "title": "Cadre européen commun de référence pour les langues",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.coe.int/fr/web/common-european-framework-reference-languages/mediation": {
+    "title": "Médiation du CECR",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.coe.int/lang-cefr": {
+    "title": "Common European Framework of Reference for Languages",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.datenschutz.sachsen.de/": {
+    "title": "Sächsische Datenschutz- und Transparenzbeauftragte",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.economie.gouv.fr/files/files/directions_services/daj/gip/guide-relatif-aux-gip/comparatif-GIP-GIE-associations.pdf": {
+    "title": "Comparatif GIP, GIE et associations",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.education.gouv.fr/le-stage-de-3e-8192": {
+    "title": "Le stage de 3e",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.education.gouv.fr/les-horaires-par-cycle-au-college-9884": {
+    "title": "Les horaires par cycle au collège",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.education.gouv.fr/non-au-harcelement": {
+    "title": "Non au harcèlement",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.education.gouv.fr/non-au-harcelement/journee-nationale-de-lutte-contre-le-harcelement-l-ecole-465669": {
+    "title": "Journée nationale de lutte contre le harcèlement",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.gesetze-im-internet.de/bgb/__280.html": {
+    "title": "§ 280 BGB - Einzelnorm",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.gesetze-im-internet.de/bgb/__355.html": {
+    "title": "§ 355 BGB - Einzelnorm",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.gesetze-im-internet.de/urhg/BJNR012730965.html": {
+    "title": "UrhG - Gesetz über Urheberrecht und verwandte Schutzrechte",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.gesetze-im-internet.de/urhg/__64.html": {
+    "title": "§ 64 UrhG - Einzelnorm",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.goethe.de/": {
+    "title": "Goethe-Institut",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.goethe.de/de/spr/ueb.html": {
+    "title": "Kostenlos Deutsch üben",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.legifrance.gouv.fr/": {
+    "title": "Légifrance",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000032227163": {
+    "title": "Code de la consommation, article L122-17",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.loc.gov/item/86708393/": {
+    "title": "Michael Jackson’s Thriller, Library of Congress",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.oecd.org/en/publications/health-at-a-glance-europe-2024_b3704e14-en.html": {
+    "title": "Health at a Glance Europe 2024",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/germany_1a2cf137-en.html": {
+    "title": "PISA 2022 country note for Germany",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en.html": {
+    "title": "PISA 2022 Results Volume I",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.onisep.fr/decouvrir-les-metiers": {
+    "title": "Métiers et secteurs d’activité",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.onisep.fr/vers-l-emploi/stages-en-entreprises/les-stages-par-niveau-d-etudes/les-stages-au-college": {
+    "title": "Stages au collège",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.sncf-connect.com/": {
+    "title": "SNCF Connect",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.tv5monde.com/": {
+    "title": "TV5MONDE : TV internationale francophone : info, programmes TV, offre éducative",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.visitlondon.com/": {
+    "title": "Visit London",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.visitlondon.com/things-to-do/place/285709-british-museum": {
+    "title": "British Museum, London",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.visitstrasbourg.fr/": {
+    "title": "Strasbourg Tourisme",
+    "checked": "2026-12-19",
+    "method": "publisher page"
+  },
+  "https://www.vlaanderen.be/team-taaladvies/spellingregels/klinkers/klinkers-1-enkele-of-dubbele-klinker": {
+    "title": "Klinkers - 1. Enkele of dubbele klinker | Vlaanderen.be",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  },
+  "https://www.vlaanderen.be/team-taaladvies/taaladviezen/ei-ij": {
+    "title": "ei / ij | Vlaanderen.be",
+    "checked": "2026-12-19",
+    "method": "GET 200"
+  }
+}

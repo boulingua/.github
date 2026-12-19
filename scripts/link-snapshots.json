@@ -1,0 +1,23 @@
+{
+  "efl": {
+    "docs/eqs-archive": "b9fbe51ffbbbc5c6719ecfc1b45875e6abc5694f"
+  },
+  "kit": {
+    "tests/fixtures/lessons": "61183aeb29bf28bca7777adabee38f827197d6e5"
+  },
+  "daf": {
+    "docs/assessment-archive/2026-10-31/points-metadata/originals": "93a752db4db9bcf2e804064b1c7fa7e69953be04"
+  },
+  "fle": {
+    "docs/assessment-reconciliation/2026-10-31/originals": "1f122ca61e38e505154b14ac4131d15de1207ea6",
+    "docs/assessment-reconciliation/2026-10-31/revisions/coherence-followup": "d40f89f3492b40f38c442fce53aae3b0e15e52ca",
+    "docs/assessment-reconciliation/2026-10-31/revisions/editorial-followup": "9f82ac3dd70ae9ea6aa8e2e22f24daf97c8fb238",
+    "docs/assessment-reconciliation/2026-10-31/revisions/exam-whitespace": "b6082380d17a83c15ee2e7b9bd363fa306ccb565",
+    "docs/assessment-reconciliation/2026-10-31/revisions/licence-footer": "4a1c7e0f4673a0bb459761ce86c311775b36975d",
+    "docs/assessment-reconciliation/2026-10-31/revisions/metadata-final": "84b648be946b215cfb9ff54d05bb04a9d49b5993",
+    "docs/eqs-archive/2026-10-31": "f3cdf589c8f72db955d6775802a60be1192050cc",
+    "docs/eqs-archive/2026-11-02/review-ledger-refresh/before-material-publication": "33bc37fb04dabbfce72c7b28dd756e882e5d1317",
+    "docs/eqs-archive/2026-11-02/review-ledger-refresh/before-metadata-formatting": "b621cb79f24323aa96c27ec6406a7656613184db",
+    "docs/factual-source-repairs/2026-10-31/originals": "4212a55b97c7455a3a0999b1f179f870ef311941"
+  }
+}

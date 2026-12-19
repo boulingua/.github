@@ -1,5 +1,6 @@
 no_progress = true
-max_concurrency = 4
+max_concurrency = 3
+max_retries = 2
 exclude_all_private = true
 # The per-site HTML gate resolves local references after Hugo renders them.
 # Resolve relative template and source links onto a reserved host and omit it.
@@ -9,6 +10,9 @@ exclude = [
   # The quoted bare protocols in German privacy notices end in a right
   # double quote, which is interpreted as the single-label host xn--hvg.
   '^https?://xn--hvg/$',
+  # The two unrendered Hugo links interpolate the course code at build time.
+  '^https://boulingua\.github\.io/%7B%7B%20\.code%20%7D%7D/$',
+  '^https://github\.com/boulingua/%7B%7B%20\.code%20%7D%7D$',
   # Never request counting pixels or trigger analytics during link checks.
   '^https?://([a-z0-9-]+\.)*met\.vgwort\.de/',
   '^https?://analytics\.hellebo\.de/',

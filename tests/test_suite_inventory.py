@@ -76,24 +76,19 @@ class PublicInventory(unittest.TestCase):
         workflow = ROOT / '.github/workflows/link-check.yml'
         steps = yaml.safe_load(workflow.read_text())['jobs']['lychee']['steps']
         self.assertEqual(steps[1]['with']['path'], 'target')
-        args = steps[-1]['with']['args']
-        for part in ('--config scripts/external-links.toml', 'target/**/*.md', 'target/**/*.html'):
-            self.assertIn(part, args)
-        self.assertNotIn('--offline', args)
-        self.assertNotIn('--accept', args)
+        self.assertIn('sha256sum --check', steps[-2]['run'])
+        self.assertIn('scripts/check_external_links.py', steps[-1]['run'])
+        self.assertNotIn('continue-on-error', steps[-1])
+        runner = (ROOT / 'scripts/check_external_links.py').read_text()
+        for part in ('external-links.toml', 'target/**/*.md', 'target/**/*.html'):
+            self.assertIn(part, runner)
+        self.assertNotIn('--offline', runner)
+        self.assertNotIn('--accept', runner)
 
-    def test_only_the_frozen_efl_sources_are_separated(self):
-        workflow = ROOT / '.github/workflows/link-check.yml'
-        steps = yaml.safe_load(workflow.read_text())['jobs']['lychee']['steps']
-        archive = steps[-2]
-        self.assertEqual(archive['if'], "matrix.repository == 'efl'")
-        self.assertIn('git -C target rev-parse --verify -q HEAD:docs/eqs-archive', archive['run'])
-        self.assertRegex(archive['run'], r'\[ "\$archive" = "[0-9a-f]{40}" \]; then')
+    def test_only_unrendered_course_placeholders_are_filtered(self):
         policy = tomllib.loads((ROOT / 'scripts/external-links.toml').read_text())
         self.assertNotIn('exclude_path', policy)
-        rule = re.search(r'echo "(exclude_path = .+)" >> scripts/external-links.toml', archive['run'])
-        paths = tomllib.loads(rule[1])['exclude_path']
-        self.assertEqual(paths, ['^target/docs/eqs-archive/'])
-        for source in ('target/content/track-e/index.md', 'target/docs/eqs-archive-notes.md',
-                       'target/docs/eqs-archive-v2/start.html', 'target/README.md'):
-            self.assertIsNone(re.search(paths[0], source))
+        for url in ('https://boulingua.github.io/{}/', 'https://github.com/boulingua/{}'):
+            for segment, result in [('%7B%7B%20.code%20%7D%7D', True), ('daf', False),
+                                    ('%7B%7B%20.other%20%7D%7D', False)]:
+                self.assertEqual(any(re.search(p, url.format(segment)) for p in policy['exclude']), result)
